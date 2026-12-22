@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Parallax API",
-    "description": "Parallax by Parallax Intelligence, Inc. \u2014 AI-powered investment research and portfolio analytics. Multi-factor scoring, portfolio analysis and tracking, financial statements, analyst estimates, ETF analytics, valuation (DCF & multiples), macro and market telemetry, and AI-generated research reports. Credits can be fractional. Per-symbol reads cost 0.05 credits per submitted symbol; see each operation for its price. A 503 indicates an availability failure, not data age.",
+    "description": "AI-powered investment research and portfolio analytics. Parallax is provided by Parallax Intelligence, Inc. Multi-factor scoring, portfolio analysis and tracking, financial statements, analyst estimates, ETF analytics, valuation (DCF & multiples), macro and market telemetry, and AI-generated research reports. Credits can be fractional. Per-symbol reads cost 0.05 credits per submitted symbol; see each operation for its price. A 503 indicates an availability failure, not data age.",
     "version": "2.0.0"
   },
   "servers": [
