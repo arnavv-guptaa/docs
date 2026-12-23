@@ -158,7 +158,6 @@
               "api-reference/portfolio/analyze",
               "api-reference/portfolio/report",
               "api-reference/reports/cio-report",
-              "api-reference/portfolio/risk",
               "api-reference/portfolio/theme-exposure"
             ]
           },
@@ -476,5 +475,11 @@
       "cursor",
       "vscode"
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/api-reference/portfolio/risk",
+      "destination": "/api-reference/portfolio/analyze"
+    }
+  ]
 }

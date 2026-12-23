@@ -24,7 +24,6 @@ Returns `null` when no scores are available for the ETF.
   "defensive": 8.0,
   "tactical": 6.0,
   "total": 5.9,
-  "recommendation": "HOLD",
   "holdings_covered": 495,
   "weight_covered": 98.37
 }
@@ -40,9 +39,10 @@ Returns `null` when no scores are available for the ETF.
 | `defensive` | Defensive factor score (0-10) |
 | `tactical` | Tactical factor score (0-10) |
 | `total` | Composite score (0-10) |
-| `recommendation` | Overall recommendation label. Returned only to [KYC-verified organizations](/problems/kyc-required); otherwise omitted. |
 | `holdings_covered` | Number of ETF holdings that have Parallax scores |
 | `weight_covered` | Percentage of ETF weight covered by scored holdings |
+
+ETFs carry no recommendation label for any organization.
 
 <Note>
 Scores are weighted averages based on each holding's weight in the ETF. ETFs with low `weight_covered` may have less reliable scores.

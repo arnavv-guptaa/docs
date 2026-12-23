@@ -114,7 +114,6 @@ costs `0.1` credits.
 | Stock and ETF search, symbol validation, job listing and polling, macro-report markets | Free |
 | Portfolio analysis, portfolio report, Builder, financial, technical, score, news, and peers analysis, company background, macro context | 5 per job |
 | Portfolio theme exposure | 1 per job |
-| Portfolio risk (synchronous, not a job) | 5 per call |
 | Stock report, ETF report, CIO report | 10 per job |
 | Assessment | 5 for `fast` or `default`; 10 for `deep` |
 | Macro report | 5 per call |
@@ -148,6 +147,7 @@ Recommendation labels (`STRONG BUY` to `STRONG SELL`) are returned only to
 `recommendation` field is left out and every numeric score remains, so treat it as optional.
 Analyst recommendations and upgrades and downgrades return HTTP `403` with
 `code: "kyc_required"` to other organizations, before any credits are deducted.
+ETF profile, scores and search never return a label, for any organization.
 Stock, ETF, portfolio and CIO reports never include recommendation labels, for any organization.
 
 ## Data availability

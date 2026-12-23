@@ -36,12 +36,15 @@ and simply leaves out the label, while every numeric score (including `total`) r
 | Endpoint | Field left out |
 |----------|----------------|
 | [Company Info](/api-reference/company/info), [Peers](/api-reference/company/peers) | `recommendation` |
-| [ETF Profile](/api-reference/etf/profile), [ETF Scores](/api-reference/etf/scores), [ETF Holdings](/api-reference/etf/holdings), [ETF Search](/api-reference/etf/search) | `recommendation` |
+| [ETF Holdings](/api-reference/etf/holdings) | per-holding `recommendation` |
 | [DCF](/api-reference/valuation/dcf) | `compositeRecommendation`, `factorRating` |
 | [Portfolio Analytics](/api-reference/portfolio-tracker/analytics), completed portfolio-analysis [jobs](/api-reference/jobs/status) | per-holding `recommendation` |
 
-Treat the field as optional: a missing `recommendation` means your organization does not
-have access to it, not that the security is unrated.
+Treat the field as optional: on these endpoints, a missing `recommendation` means your
+organization does not have access to it, not that the security is unrated.
+
+[ETF Profile](/api-reference/etf/profile), [ETF Scores](/api-reference/etf/scores) and
+[ETF Search](/api-reference/etf/search) never return a recommendation label, for any organization.
 
 Responses that depend on your organization's verification carry
 `Cache-Control: private, no-store` and `Vary: Authorization`. Do not cache or share them
