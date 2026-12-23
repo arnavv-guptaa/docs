@@ -1,213 +1,72 @@
 ---
 title: 'Risk Management'
-description: 'Comprehensive risk management framework combining real-time monitoring, stress testing, and advanced controls'
+description: 'How Parallax measures portfolio risk, concentration and factor exposure'
 ---
 
-Parallax's risk management framework helps you understand and monitor portfolio risk. Our multi-dimensional approach combines real-time monitoring, predictive analytics, and systematic measures of both known and emerging risks.
+Parallax measures the risk of a portfolio from its holdings and their price history. It helps you see where risk comes from. It does not enforce limits or trade on your behalf.
 
-## Multi-Dimensional Risk Framework
-
-While most platforms focus on simple volatility measures, Parallax monitors risk across multiple dimensions:
+## What Parallax measures
 
 <CardGroup cols={2}>
-  <Card title="Factor Risk" icon="layer-group">
-    - **Concentration Monitoring**: Prevent overexposure to any single factor
-    - **Interaction Effects**: Track how factors correlate during stress
-    - **Style Drift**: Ensure portfolios maintain intended exposures
+  <Card title="Market risk" icon="chart-line">
+    [Volatility](/glossary/volatility), [beta](/glossary/beta), and [correlation](/glossary/correlation) with a benchmark
   </Card>
-  <Card title="Market Risk" icon="chart-line">
-    - **Volatility Tracking**: Real-time portfolio volatility measurement
-    - **Beta Management**: Control systematic market risk exposure
-    - **Correlation Analysis**: Monitor changing relationship patterns
+  <Card title="Downside risk" icon="arrow-trend-down">
+    [Maximum drawdown](/glossary/drawdown), recovery periods, Value at Risk (VaR) and expected shortfall
   </Card>
-  <Card title="Concentration Risk" icon="bullseye">
-    - **Position Limits**: Maximum exposure to individual securities
-    - **Sector Concentration**: Industry and geographic exposure controls
-    - **Factor Concentration**: Prevent over-reliance on single factors
+  <Card title="Concentration risk" icon="bullseye">
+    Exposure by position, sector and market, including the Herfindahl index and effective number of positions
   </Card>
-  <Card title="Liquidity Risk" icon="water">
-    - **Trading Volume**: Ensure adequate liquidity for position changes
-    - **Market Impact**: Estimate costs of portfolio adjustments
-    - **Stress Liquidity**: Model liquidity during market stress periods
+  <Card title="Factor profile" icon="layer-group">
+    Portfolio scores for Value, Quality, Momentum, Defensive and Tactical
   </Card>
 </CardGroup>
 
-## Real-Time Risk Monitoring
+### Measures
 
-### Live Monitoring
+| Measure | What it tells you |
+|---------|-------------------|
+| Volatility | How much returns vary, annualized |
+| VaR (95% and 99%) | On 95% or 99% of past days, the loss was no worse than this |
+| Expected shortfall (CVaR) | The average loss on days worse than the VaR level |
+| Maximum drawdown | The largest fall from a peak to a trough |
+| Beta | Sensitivity to the benchmark |
+| [Tracking error](/glossary/tracking-error) | How much returns differ from the benchmark |
+| Up and down capture | How much of the benchmark's gains and losses the portfolio captured |
+| [Sharpe](/glossary/sharpe-ratio), Sortino and [information](/glossary/information-ratio) ratios | Return relative to the risk taken |
 
-**Real-Time Metrics**:
-- Portfolio volatility and Value-at-Risk (VaR) updated every 15 minutes
-- Factor exposures tracked against targets throughout the day
-- Concentration measures monitored across all dimensions
-- Correlation matrices updated with each market close
+Volatility, beta, correlation and the Sharpe ratio are also shown over rolling 30, 60 and 90-day windows.
 
-**Dynamic Risk Budgeting**:
-- Risk allocation across factors, sectors, and individual positions
-- Active share measurement against benchmarks
-- Tracking error decomposition and analysis
-- Expected shortfall and tail risk measurement
+These measures use past returns. They do not predict future losses.
 
-**Market Regime Detection**:
-- Automatic identification of changing market conditions
-- Volatility regime classification (low, normal, high)
-- Factor correlation regime monitoring
-- Crisis period detection and preparation
+## Where to find them
 
-### Review Levels
+| Place | What it includes |
+|-------|------------------|
+| [Portfolio Analyzer](/console/analyzer) | Volatility, drawdowns, benchmark comparison, concentration and factor scores |
+| Full Report and CIO Brief | A risk section with VaR and expected shortfall |
+| [Portfolio analysis API](/api-reference/portfolio/analyze) | All of the measures above as data |
 
-These are example levels for reviewing a portfolio. The Console does not send a notification when one is crossed.
+## How often they update
 
-| Measure | Example level |
-|------------|-----------|
-| Position size limit | Typically 5% individual position |
-| Factor drift | ±2% from target |
-| Sector concentration | >20% in single sector |
-| Volatility spike | Above client risk tolerance |
+Saved portfolio analytics are updated nightly with data through the previous day. They are not intraday. Reports are created when you request them.
 
-**Early Warning Systems**:
-- Model degradation indicators
-- Unusual correlation patterns
-- Liquidity stress signals
-- Factor momentum reversals
+The Console does not send a notification when a risk measure crosses a level.
 
-### Risk Reporting
+## Understanding returns
 
-<AccordionGroup>
-  <Accordion title="Daily Risk Reports">
-    - Comprehensive risk dashboard with key metrics
-    - Factor attribution and risk decomposition
-    - Concentration analysis across multiple dimensions
-    - Liquidity analysis and market impact estimates
-  </Accordion>
-  <Accordion title="Weekly Risk Analysis">
-    - Trend analysis of risk metrics over time
-    - Peer comparison and benchmark analysis
-    - Stress testing results and scenario analysis
-    - Performance attribution including risk-adjusted metrics
-  </Accordion>
-  <Accordion title="Monthly Risk Reviews">
-    - Comprehensive portfolio risk assessment
-    - Model performance evaluation and calibration
-    - Risk-return optimization opportunities
-    - Long-term risk trend analysis and projections
-  </Accordion>
-</AccordionGroup>
+Parallax breaks portfolio return into contributions by company, sector and market, so you can see which holdings and exposures drove the result. Portfolio analysis can also include estimated transaction costs and turnover.
 
-## Stress Testing and Scenario Analysis
+## Scenarios
 
-### Historical Scenario Analysis
+- **Scenario assessment**: describe a market scenario on the Console's **Assessment** page and get a written assessment of how it could affect a saved portfolio. AI writes the assessment, so review it before you rely on it.
+- **ETF stress tests**: ETF pages show how a fund performed in past periods of market stress, where data is available.
+- **Workflows**: the scenario analysis and event review [workflows](https://github.com/bencharoenwong/parallax-workflows) examine a portfolio against a possible event or one that has already happened.
 
-- Performance simulation during major market events (2008, 2020, etc.)
-- Factor behavior during different crisis types
-- Correlation breakdown analysis during stress periods
-- Recovery pattern analysis and timing
+## Checking a portfolio against a policy
 
-### Forward-Looking Stress Tests
-
-| Test Type | Methodology |
-|-----------|-------------|
-| Monte Carlo simulations | 10,000+ scenarios |
-| Economic scenarios | Recession and expansion modeling |
-| Rate shock scenarios | Interest rate and inflation stress |
-| Black swan events | Geopolitical and tail risk modeling |
-
-### Factor-Specific Stress Tests
-
-- Individual factor breakdown scenarios
-- Factor correlation stress testing
-- Momentum crash and value trap scenarios
-- Quality deterioration and defensive failure tests
-
-## Advanced Risk Controls
-
-### Position-Level Controls
-
-| Control | Typical Limit |
-|---------|---------------|
-| Maximum position size | 3-5% per individual security |
-| Liquidity requirements | Minimum daily volume thresholds |
-| Quality screens | Fundamental filters for deteriorating companies |
-| Correlation limits | Prevent highly correlated clustering |
-
-### Portfolio-Level Controls
-
-| Control | Description |
-|---------|-------------|
-| Volatility targets | Client-specific maximum volatility limits |
-| Factor bounds | Tolerance bands around target exposures |
-| Sector limits | Maximum exposure to industries |
-| Geographic limits | Concentration controls for regions |
-
-### Dynamic Controls
-
-<Note>
-**Regime-Aware Limits**: Tighter controls during high volatility periods
-
-**Correlation-Based Sizing**: Position sizes adjust for correlation changes
-
-**Momentum Controls**: Reduced momentum exposure during reversal risks
-
-**Liquidity-Based Limits**: Position sizes reflect current market liquidity
-</Note>
-
-## Implementation Risk Management
-
-### Transaction Cost Control
-
-- Pre-trade cost analysis and optimization
-- Market impact modeling and minimization
-- Optimal execution timing and sizing
-- Post-trade cost analysis and model improvement
-
-### Rebalancing Risk Management
-
-- Intelligent rebalancing considering multiple factors
-- Tax-aware rebalancing for taxable accounts
-- Market timing considerations for major changes
-- Gradual implementation for large portfolio shifts
-
-## Risk-Return Optimization
-
-### Performance Attribution
-
-| Component | Description |
-|-----------|-------------|
-| Factor contribution | Returns from factor exposures |
-| Security selection | Alpha from individual picks |
-| Market timing | Returns from allocation changes |
-| Implementation | Trading and execution costs |
-
-### Risk Efficiency Analysis
-
-- Identification of unrewarded risks
-- Optimization opportunities for better risk-adjusted returns
-- Factor efficiency measurement and improvement
-- Cost-benefit analysis of risk reduction strategies
-
-### Dynamic Risk Budgeting
-
-- Optimal allocation of risk across different sources
-- Factor risk vs. specific risk trade-offs
-- Active risk vs. tracking error management
-- Risk capacity utilization and optimization
-
-## Technology Infrastructure
-
-### Real-Time Processing
-
-- Sub-second risk calculation updates
-- Integration with market data feeds
-- Automated model recalibration
-- Cloud-based scalability and reliability
-
-### Machine Learning Enhancement
-
-- Pattern recognition for risk factor identification
-- Predictive modeling for risk regime changes
-- Anomaly detection for unusual risk patterns
-- Continuous model improvement and adaptation
+The client review and rebalance [workflows](https://github.com/bencharoenwong/parallax-workflows) can compare a portfolio with the allocation ranges in a policy file you provide. The rebalance workflow can also apply the policy's maximum position size to its proposed weights. They run when you ask.
 
 <Info>
-**Understanding Risk Metrics**: For detailed explanations of [volatility](/glossary/volatility), [beta](/glossary/beta), [correlation](/glossary/correlation), [tracking error](/glossary/tracking-error), [maximum drawdown](/glossary/drawdown), and other risk metrics including mathematical formulas and interpretation guidelines, see the [Parallax Glossary](/glossary/overview).
+For definitions and formulas, see the [Parallax Glossary](/glossary/overview).
 </Info>

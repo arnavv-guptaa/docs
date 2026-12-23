@@ -1,217 +1,73 @@
 ---
 title: 'Watchlists & Monitoring'
-description: 'Track stocks on watchlists, monitor portfolios, and follow news on your holdings'
+description: 'Track stocks against your target prices, and monitor saved portfolios'
 ---
 
-Systematically monitor investments, track opportunities, and manage multiple portfolios with Parallax's comprehensive watchlist and monitoring platform.
+Use watchlists to follow stocks you do not hold yet, and saved portfolios to follow the ones you do.
 
-## Advanced Watchlist Management
+## Watchlists
 
-### Intelligent Monitoring System
+For each stock, a watchlist shows the latest price, the price change, market cap and your target price. You can sort by any of these columns.
 
 <CardGroup cols={2}>
-  <Card title="Multi-Portfolio Tracking" icon="folder-open">
-    **Portfolio Hierarchies**: Organize client portfolios, model portfolios, and personal holdings
-
-    **Performance Monitoring**: Tracking of portfolio performance and attribution
-
-    **Risk Surveillance**: Continuous monitoring of portfolio risk metrics and factor exposures
+  <Card title="Target prices" icon="bullseye">
+    Record a target price and compare it with the latest price.
   </Card>
-
-  <Card title="Stock Surveillance" icon="eye">
-    **Factor Score Monitoring**: Track Parallax score changes for any security (see [Scoring Methodology](/methodology/scoring))
-
-    **Price Tracking**: See the latest price and price change next to your target price
-
-    **Notes**: Record why you are watching each stock
+  <Card title="Notes" icon="note-sticky">
+    Record why you are watching each stock.
   </Card>
-
 </CardGroup>
 
-## Systematic Monitoring Strategies
-
-### Professional-Grade Surveillance
-
-<Tabs>
-  <Tab title="Portfolio Monitoring">
-    **Performance Tracking**:
-    - Portfolio value and performance measurement
-    - Factor attribution analysis showing performance drivers
-    - Benchmark comparison and [tracking error](/glossary/tracking-error) analysis
-    - Risk-adjusted performance metrics ([Sharpe ratio](/glossary/sharpe-ratio), [Information ratio](/glossary/information-ratio))
-
-    **Holdings Surveillance**:
-    - Individual position performance and contribution analysis
-    - Factor score changes for all portfolio holdings
-    - Corporate action monitoring (dividends, splits, M&A)
-    - News and event impact assessment for holdings
-
-    **Rebalancing Management**:
-    - Drift monitoring from target allocations
-    - Systematic rebalancing analysis
-    - Transaction cost analysis for rebalancing decisions
-
-    **Client Portfolio Coordination**:
-    - Multi-client portfolio monitoring from single dashboard
-    - Household-level portfolio coordination and overlap analysis
-    - Cross-account optimization analysis
-  </Tab>
-
-  <Tab title="Opportunity Tracking">
-    **Investment Pipeline**:
-    - Research pipeline tracking for potential investments
-    - Factor score improvement monitoring for watchlist stocks
-    - Target prices recorded for each watchlist stock
-    - Catalyst calendar for upcoming events affecting watchlist stocks
-
-    **Screening Integration**:
-    - Saved screening criteria with automatic updates
-    - New opportunities matching screening criteria
-    - Screening results performance tracking over time
-
-    **Sector and Thematic Monitoring**:
-    - Sector rotation tracking and opportunity identification
-    - Thematic investment trend monitoring (technology, healthcare, etc.)
-    - Factor rotation signals and tactical allocation opportunities
-    - Market regime change detection and positioning adjustments
-
-    **Competitive Intelligence**:
-    - Peer performance comparison and relative strength analysis
-    - Industry leader tracking and market share monitoring
-    - Competitive positioning changes and strategic developments
-    - Supply chain and customer relationship monitoring
-  </Tab>
-
-  <Tab title="Risk Surveillance">
-    **Risk Factor Monitoring**:
-    - Factor exposure drift analysis
-    - Concentration risk monitoring (single positions, sectors, factors)
-    - [Correlation](/glossary/correlation) analysis and [diversification](/glossary/diversification) effectiveness
-    - Stress testing and scenario analysis updates
-
-    **Market Risk Surveillance**:
-    - Volatility regime change detection
-    - Market correlation breakdown identification
-    - Liquidity risk assessment and monitoring
-    - Systematic risk factor exposure tracking
-
-    **Credit and Quality Monitoring**:
-    - Credit rating changes and outlook monitoring
-    - Financial health deterioration detection
-    - Quality factor changes
-    - Debt and leverage monitoring for holdings
-
-    **Mandate Checks**:
-    - The Parallax client review and rebalance [workflows](https://github.com/bencharoenwong/parallax-workflows) can compare a portfolio with the allocation ranges in a policy file you provide, when you run them
-    - The rebalance workflow can also apply the policy's maximum position size to its proposed weights
-    - Parallax does not enforce limits or certify regulatory compliance
-  </Tab>
-</Tabs>
-
-## Portfolio News Monitoring
-
-Turn on **Monitor news** for a portfolio and Parallax checks its holdings, including holdings inside ETFs, against its news scans. Relevant events appear in the **Portfolio news** card on your Console home page, refreshed overnight.
+Watchlists do not show factor scores. Open a stock to see its Parallax scores (see [Scoring Methodology](/methodology/scoring)). Recommendation labels appear only for organizations that have completed KYC verification.
 
 <Note>
-The Console does not send price, score or watchlist alerts by email, SMS or push notification. A target price on a watchlist is for your reference and does not trigger a notification.
+The Console does not send price, score or watchlist alerts by email, SMS or push notification. A target price is for your reference.
 </Note>
 
-## Professional Dashboard Interface
+## Finding stocks to watch
 
-### Comprehensive Monitoring Views
+Save your filters in the [Screener](/console/screener) and load them again whenever you want fresh results. You can also export the results to Excel.
 
-<CardGroup cols={2}>
-  <Card title="Executive Dashboard" icon="gauge">
-    **Portfolio Overview**: High-level performance and risk metrics across all portfolios
+## Monitoring portfolios
 
-    **Market Context**: Current market conditions and factor performance environment
+**My Portfolios** lists your saved portfolios with their number of positions, sectors, markets, top-five concentration and one-month return. Open one in the [Portfolio Analyzer](/console/analyzer) for detail:
 
-    **Key Performance Indicators**: Critical metrics tracking investment process effectiveness
-  </Card>
+| Area | What you can see |
+|------|------------------|
+| Performance | Returns by period, drawdowns, and comparison with a benchmark |
+| Risk-adjusted metrics | [Sharpe ratio](/glossary/sharpe-ratio), Sortino ratio, [information ratio](/glossary/information-ratio) and [tracking error](/glossary/tracking-error) |
+| Rolling metrics | [Volatility](/glossary/volatility), [beta](/glossary/beta), [correlation](/glossary/correlation) with the benchmark and Sharpe ratio over 30, 60 and 90 days |
+| Contribution | Contribution to return by company, sector and market |
+| Concentration | Position, sector and market concentration |
+| Factor scores | Value, Quality, Momentum, Defensive and Tactical scores for the portfolio and its holdings |
 
-  <Card title="Detailed Analytics" icon="chart-mixed">
-    **Performance Attribution**: Detailed breakdown of returns by factor, sector, and security
+Saved portfolio analytics are updated nightly with data through the previous day. See [Risk Management](/methodology/risk-management) for the risk measures.
 
-    **Risk Analysis**: Comprehensive risk metrics with historical context and peer comparison
+### Portfolio news
 
-    **Factor Monitoring**: Current factor exposures vs. targets with drift analysis
+Turn on **Monitor news** for a portfolio and Parallax checks its holdings, including holdings inside ETFs, against its news scans. Relevant events appear in the **Portfolio news** card on Home, refreshed overnight. See [News](/console/news).
 
-    **Trade Impact Analysis**: Historical analysis of trade execution and market impact
-  </Card>
+### Reports
 
-</CardGroup>
+You can generate a Full Report or a CIO Brief for a portfolio as a PDF, and export the underlying data to Excel. Reports are created when you request them.
 
-## Integration with Investment Process
+## Monitoring with AI workflows
 
-### Workflow Enhancement
+The open-source [Parallax workflows](https://github.com/bencharoenwong/parallax-workflows) run in your AI assistant through the Parallax MCP server. They run when you ask, not in the background.
 
-**Research Integration**:
-- Seamless transition from watchlist monitoring to detailed analysis
-- Research notes and analyst comments attached to watchlist items
-- Historical performance tracking of research ideas
-- Integration with external research platforms and data sources
+| Workflow | What it does |
+|----------|--------------|
+| Watchlist monitor | Flags score changes, news, technical shifts and analyst updates across a list of stocks |
+| Event review | Shows how a portfolio did over a past market event and where its exposure sits |
+| Client review | Reviews a client portfolio, and can compare it with the allocation ranges in a policy file you provide |
+| Rebalance | Proposes new weights, and can apply the policy's maximum position size to them |
 
-**Portfolio Management Integration**:
-- Position sizing analysis based on portfolio context
-- Risk budget analysis for new positions
-- Tax impact analysis for taxable accounts
+## What Parallax does not do
 
-**Client Communication**:
-- Automated client reporting on portfolio changes
-- Customizable client dashboards with relevant monitoring information
-- Market commentary for client communications
-- Performance attribution explanations for client portfolio changes
-
-## Advanced Monitoring Features
-
-### Institutional-Grade Capabilities
-
-<Tabs>
-  <Tab title="Advanced Analytics">
-    **Predictive Analytics**:
-    - Machine learning models predicting factor score changes
-    - Price target probability assessment based on multiple factors
-    - Event impact prediction using historical pattern analysis
-    - Portfolio optimization analysis based on monitoring insights
-
-    **Correlation Analysis**:
-    - Dynamic correlation monitoring between holdings
-    - Factor correlation analysis and diversification effectiveness
-    - Market regime impact on correlation patterns
-    - Cross-asset correlation monitoring for comprehensive risk assessment
-
-    **Performance Attribution**:
-    - Factor-based attribution analysis for all monitored portfolios
-    - Security selection vs. factor allocation attribution
-    - Timing attribution for tactical allocation changes
-    - Transaction cost attribution
-  </Tab>
-
-  <Tab title="Automation Tools">
-    **Rebalancing Analysis**:
-    - Factor drift tracking
-    - Corporate action monitoring
-    - Tax-loss harvesting is available only as a custom implementation, on request
-    - Parallax does not place trades or manage orders
-  </Tab>
-
-  <Tab title="Reporting Suite">
-    **Client Reporting**:
-    - Automated generation of client performance reports
-    - Customizable reporting templates for different client types
-    - Portfolio change summaries with rationale and impact analysis
-
-    **Risk Reporting**:
-    - Risk reporting with stress testing and scenario analysis results
-
-    **Performance Reporting**:
-    - Comprehensive performance attribution reports
-    - Factor performance analysis and contribution tracking
-    - Peer comparison and benchmark analysis reports
-    - Historical performance tracking with market context
-  </Tab>
-</Tabs>
+- Place trades or manage orders
+- Enforce position limits or certify regulatory compliance
+- Harvest tax losses, except as a custom implementation on request
 
 ---
 
-Learn how monitoring integrates with **[Portfolio Analyzer](/console/analyzer)** for comprehensive investment management.
+Next: analyze a portfolio with the **[Portfolio Analyzer](/console/analyzer)**.
