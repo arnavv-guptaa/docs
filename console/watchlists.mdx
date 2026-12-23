@@ -54,7 +54,6 @@ Systematically monitor investments, track opportunities, and manage multiple por
     **Client Portfolio Coordination**:
     - Multi-client portfolio monitoring from single dashboard
     - Household-level portfolio coordination and overlap analysis
-    - Tax-loss harvesting opportunity identification
     - Cross-account optimization analysis
   </Tab>
 
@@ -102,10 +101,10 @@ Systematically monitor investments, track opportunities, and manage multiple por
     - Quality factor changes
     - Debt and leverage monitoring for holdings
 
-    **Compliance and Mandate Monitoring**:
-    - Investment mandate compliance checking
-    - Regulatory requirement monitoring
-    - Position size and concentration limit monitoring
+    **Mandate Checks**:
+    - The Parallax client review and rebalance [workflows](https://github.com/bencharoenwong/parallax-workflows) can compare a portfolio with the allocation ranges in a policy file you provide, when you run them
+    - The rebalance workflow can also apply the policy's maximum position size to its proposed weights
+    - Parallax does not enforce limits or certify regulatory compliance
   </Tab>
 </Tabs>
 
@@ -190,16 +189,10 @@ The Console does not send price, score or watchlist alerts by email, SMS or push
 
   <Tab title="Automation Tools">
     **Rebalancing Analysis**:
-    - Tax-loss harvesting analysis for taxable accounts
     - Factor drift tracking
     - Corporate action monitoring
+    - Tax-loss harvesting is available only as a custom implementation, on request
     - Parallax does not place trades or manage orders
-
-    **Compliance Automation**:
-    - Automatic compliance checking and violation detection
-    - Regulatory reporting automation and deadline management
-    - Position limit monitoring and automatic enforcement
-    - Audit trail generation and documentation automation
   </Tab>
 
   <Tab title="Reporting Suite">
@@ -208,10 +201,7 @@ The Console does not send price, score or watchlist alerts by email, SMS or push
     - Customizable reporting templates for different client types
     - Portfolio change summaries with rationale and impact analysis
 
-    **Regulatory Reporting**:
-    - Automatic generation of required regulatory filings
-    - Compliance monitoring reports for internal oversight
-    - Audit trail documentation for all monitoring activities
+    **Risk Reporting**:
     - Risk reporting with stress testing and scenario analysis results
 
     **Performance Reporting**:
