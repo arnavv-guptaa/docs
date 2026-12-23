@@ -6017,6 +6017,268 @@
         }
       }
     },
+    "/v1/portfolio/risk": {
+      "post": {
+        "tags": [
+          "v1",
+          "Portfolio"
+        ],
+        "summary": "Portfolio Risk",
+        "description": "Full instantaneous single-currency repricing from supplied vanilla inputs (synchronous). Always includes a zero-shock baseline. Supplied scenarios report full model P&L and measured spot-only delta-gamma residuals, never guaranteed bounds. No live data, historical performance, FX, cash dividends or expiry settlement.",
+        "operationId": "portfolio_risk_v1_portfolio_risk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "valuation_date",
+                  "currency",
+                  "nav",
+                  "positions"
+                ],
+                "properties": {
+                  "valuation_date": {
+                    "type": "string",
+                    "format": "date",
+                    "title": "Valuation Date"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$",
+                    "title": "Currency"
+                  },
+                  "nav": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "title": "Nav"
+                  },
+                  "positions": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "title": "Positions",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "asset_type",
+                        "underlying",
+                        "quantity",
+                        "spot",
+                        "currency"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "asset_type": {
+                          "type": "string",
+                          "enum": [
+                            "stock",
+                            "etf",
+                            "option"
+                          ]
+                        },
+                        "underlying": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "number"
+                        },
+                        "spot": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "currency": {
+                          "type": "string",
+                          "pattern": "^[A-Z]{3}$"
+                        },
+                        "option": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "option_type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "call",
+                                    "put"
+                                  ]
+                                },
+                                "option_style": {
+                                  "type": "string",
+                                  "enum": [
+                                    "european",
+                                    "american"
+                                  ]
+                                },
+                                "strike": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "expiration": {
+                                  "type": "string",
+                                  "format": "date"
+                                },
+                                "implied_vol": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "risk_free_rate": {
+                                  "type": "number"
+                                },
+                                "dividend_yield": {
+                                  "type": "number"
+                                },
+                                "contract_size": {
+                                  "type": "integer",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 100000
+                                },
+                                "settlement_type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "am",
+                                    "pm"
+                                  ]
+                                },
+                                "underlying_type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "equity",
+                                    "index",
+                                    "etf"
+                                  ]
+                                },
+                                "payoff_type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "vanilla"
+                                  ]
+                                },
+                                "deliverable_type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "standard"
+                                  ]
+                                },
+                                "dividend_model": {
+                                  "type": "string",
+                                  "enum": [
+                                    "continuous_yield"
+                                  ]
+                                },
+                                "price_unit": {
+                                  "type": "string",
+                                  "enum": [
+                                    "per_underlying_unit"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "option_type",
+                                "option_style",
+                                "strike",
+                                "expiration",
+                                "implied_vol",
+                                "risk_free_rate",
+                                "dividend_yield",
+                                "contract_size",
+                                "settlement_type",
+                                "underlying_type",
+                                "payoff_type",
+                                "deliverable_type",
+                                "dividend_model",
+                                "price_unit"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null
+                        }
+                      }
+                    }
+                  },
+                  "scenarios": {
+                    "type": "array",
+                    "maxItems": 20,
+                    "default": [],
+                    "title": "Scenarios",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "spot_shocks": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "number"
+                          },
+                          "maxProperties": 100,
+                          "default": {}
+                        },
+                        "vol_shocks": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "number"
+                          },
+                          "maxProperties": 100,
+                          "default": {}
+                        }
+                      }
+                    }
+                  }
+                },
+                "title": "PortfolioRiskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_pricing_inputs or pricing_unresolved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "pricing_unavailable \u2014 option pricing unavailable"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      }
+    },
     "/v1/portfolio/theme-exposure": {
       "post": {
         "tags": [
