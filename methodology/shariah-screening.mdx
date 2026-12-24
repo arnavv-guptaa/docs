@@ -11,7 +11,7 @@ description: "Islamic finance screening combining quantitative filters, qualitat
 
 Parallax offers Shariah screening and compliance reporting that adhere to Islamic financial principles without compromising on analytical rigor. Our methodology combines institutional-grade quantitative analysis with the guidance of one of the world's most respected Shariah Supervisory Boards.
 
-Parallax Intelligence, Inc. provides the screening, reports and compliance documentation described on this page. Compliance rulings and the annual Shariah audit and certification come from the Shariah Supervisory Board of our advisory partner, described [below](#guidance-financial-our-shariah-advisory-partner).
+Parallax Intelligence, Inc. provides the screening, reports and compliance documentation described on this page. Compliance rulings and the annual Shariah audit and certification come from the Shariah Supervisory Board of our advisory partner, described [below](#guidance-financial-our-shariah-advisory-partner). Portfolios you build yourself in the Console use the quantitative screen only, and are not reviewed or certified by the board. See [Integration with Parallax Features](#integration-with-parallax-features).
 
 ## Executive Summary
 
@@ -345,17 +345,18 @@ Shariah-compliant portfolios operate under specific constraints:
 
 ## Integration with Parallax Features
 
-### Stock Screener
-Filter the universe using Shariah compliance as a primary criterion, then layer additional factor screens (Value, Quality, Momentum, Defensive, Size) on the compliant universe.
-
 ### AI Portfolio Builder
-Build optimized portfolios constrained to Shariah-compliant securities, maintaining factor diversification within the compliant universe.
+Ask the [Portfolio Builder](/console/builder#shariah-compliant-portfolios) for a Shariah-compliant portfolio, and it picks only from stocks that pass Parallax's Shariah screen.
 
-### Portfolio Analyzer
-Upload existing portfolios to identify non-compliant holdings and calculate required purification amounts.
+<Warning>
+Portfolios you build in the Console use the quantitative screen only. A Shariah supervisory board or scholar has not reviewed or certified their holdings, and purification is not performed. Verifying compliance remains your responsibility.
+</Warning>
+
+### Stock Screener and Portfolio Analyzer
+These do not have a Shariah filter. They do not flag non-compliant holdings or calculate purification amounts.
 
 ### Monitoring
-Recheck the screening status of your holdings regularly, because a security can be reclassified. The Console does not send a notification when this happens.
+A security can be reclassified, so recheck your holdings regularly. For a saved portfolio from the Builder, **Resync** applies the current screen again. The Console does not show a holding's screening status or notify you when it changes.
 
 ---
 
@@ -388,7 +389,6 @@ For performance attribution and tracking:
 ### Enterprise Integration
 
 For institutional clients:
-- **Data Feeds**: Compliance status and purification ratios available via API
 - **Custom Reporting**: White-labeled compliance reports for client distribution
 - **Audit Support**: Documentation packages for internal and external auditors
 - **Bulk Screening**: Screen custom universes against our methodology
@@ -439,7 +439,7 @@ All compliance decisions are logged with timestamps, rationale, and supporting e
     The Console does not notify you of a reclassification, so recheck your holdings regularly. If the position shows a gain, it should be sold within 5 working days. If at a loss, you may hold up to 3 months waiting for recovery. Gains after reclassification require purification.
 
     **How do I calculate purification for my portfolio?**
-    The Portfolio Analyzer can identify non-compliant income and calculate required purification amounts. Generally, apply the ratio of non-compliant revenue to total revenue against dividends received.
+    Apply the ratio of non-compliant revenue to total revenue against the dividends you received. The Console does not calculate this for you.
 
     **Can I get documentation for my compliance files?**
     Yes, we provide annual certification letters, quarterly reports, and detailed compliance logs suitable for regulatory and client documentation requirements.
@@ -452,9 +452,9 @@ All compliance decisions are logged with timestamps, rationale, and supporting e
 
 **For Individual Investors:**
 1. Go to [parallax.chicago.global](https://parallax.chicago.global) and create an account
-2. In the [Stock Screener](/console/screener), enable Shariah compliance filter to view only compliant securities
-3. Use the [AI Portfolio Builder](/console/builder) with a prompt like: *"Create a Shariah-compliant growth portfolio with $50,000"*
-4. Review holdings in [Portfolio Analyzer](/console/analyzer) to see compliance status and purification requirements
+2. Open the [AI Portfolio Builder](/console/builder) and choose the **Shariah Compliant** prompt, or write your own, such as: *"A Shariah-compliant growth portfolio of 40 stocks"*
+3. Review the holdings, and verify their compliance yourself or with a scholar
+4. Open the [Portfolio Analyzer](/console/analyzer) to see performance, concentration and factor scores
 
 **For Advisors:**
 Enterprise accounts include compliance documentation templates and client-facing materials. [Contact our team](https://parallax.chicago.global/contact) to discuss advisor solutions and access to Shariah audit documentation.
@@ -466,7 +466,6 @@ Enterprise accounts include full audit trails, custom reporting, and direct acce
 
 **Explore Further:**
 - [Investment Methodology](/methodology/overview) - Our systematic approach to quantitative investing
-- [Stock Screener Guide](/console/screener) - How to use advanced screening features
 - [AI Portfolio Builder](/console/builder) - Build Shariah-compliant portfolios using natural language
-- [Portfolio Analyzer](/console/analyzer) - Analyze holdings for compliance status
+- [Portfolio Analyzer](/console/analyzer) - Analyze performance, concentration and factor scores
 - [Islamic Finance Glossary](/glossary/shariah) - Definitions of Riba, Purification, and other Shariah terms
