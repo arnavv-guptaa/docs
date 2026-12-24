@@ -60,7 +60,7 @@ Symbols use **RIC** format (e.g. `AAPL.O`, `JPM.N`, `2330.TW`). Use `search_stoc
 | `etf_search` | **Deprecated.** Alias for `search_etfs` with the same inputs, but returns a bare array instead of `{success, query, count, results}`. Will be removed in a future release — use `search_etfs`. | 0 | Instant |
 | `etf_profile` | ETF profile and factor scores (accepts a plain ticker like `SPY`). | 0.1 | Instant |
 | `etf_holdings` | Top holdings with portfolio weights and per-holding factor scores. | 0.1 | Instant |
-| `etf_daily_price` | Daily OHLCV price data for one or more ETFs. | 0.05 per symbol | Instant |
+| `etf_daily_price` | Daily OHLCV price data for one ETF per call. | 0.05 per symbol | Instant |
 | `get_etf_report` | Full ETF research report. Symbol resolution is free. | 10 | Async (~1–2m) |
 
 ## Macro & market telemetry
