@@ -3,9 +3,9 @@ title: 'What is Parallax'
 description: 'AI-powered quantitative investment analytics platform combining peer-reviewed finance research with cutting-edge technology'
 ---
 
-**Upload your portfolio. Get instant AI-powered insights.** Parallax analyzes your existing investments and tells you exactly what institutional-grade portfolio managers would do differently.
+**Upload your portfolio. Get AI-powered insights.** Parallax shows you what your existing investments are exposed to and what drives their returns.
 
-Most investment platforms make you start from scratch. Parallax starts with what you already own, then shows you how to optimize it using institutional-grade quantitative methods.
+Most investment platforms make you start from scratch. Parallax starts with what you already own, and analyzes it with institutional-grade quantitative methods.
 
 ## The Core Difference
 
@@ -40,7 +40,7 @@ A stock might look attractive on its own—strong fundamentals, compelling valua
 - Five individually "good" stocks in the same sector create dangerous concentration
 - [Diversification](/glossary/diversification) isn't just holding many stocks—it's holding stocks that work differently
 
-This is why Parallax starts with portfolio analysis, not stock picking. We show you what you're actually exposed to—hidden concentrations, factor imbalances, [correlation](/glossary/correlation) risks—then let you model how changes would affect your [risk-adjusted returns](/glossary/risk-adjusted-returns).
+This is why Parallax starts with portfolio analysis, not stock picking. It shows what you are actually exposed to, including concentrations and factor imbalances. You can then change the holdings and see how the past [risk-adjusted returns](/glossary/risk-adjusted-returns) would have differed.
 
 ### Core Value Proposition
 
@@ -55,28 +55,39 @@ Institutional-grade quantitative analytics, accessible through a user-friendly p
 
 ## How Parallax Works
 
-Parallax replicates how a real investment team operates – from research to portfolio construction to ongoing monitoring. The platform integrates seven core modules that work together to support your investment workflow:
+The Console brings research, portfolio construction and monitoring into one place. These are the main parts:
 
-### 1. Markets - Global Market Intelligence
-Get an instant read on global indices, price movers, and momentum across sectors. Monitor trends, volatility, and sector shifts worth investigating.
+### 1. Markets and Telemetry - Global Market Intelligence
+
+Markets shows global indices and a map of [macro reports](/macro/overview) by country. Telemetry shows daily market rankings, movers, baskets and factor performance.
 
 ### 2. Screener - Opportunity Discovery
-Filter thousands of global equities by theme, factor exposure, valuation signals, or geography. Surface high-conviction ideas that align with your investment view using systematic criteria.
+
+Filter thousands of stocks by factor score, market, sector, size and hundreds of financial metrics. See [Stock Screener](/console/screener).
 
 ### 3. Builder - AI-Assisted Portfolio Construction
-Transform investment ideas into portfolios using natural language descriptions. The AI interprets your thesis and generates allocation-ready portfolios with appropriate factor exposures and risk controls.
 
-### 4. Analyzer - Comprehensive Performance Attribution
-Upload your own portfolios or analyze Builder-generated ones. Get detailed breakdowns of factor exposures, concentration metrics, performance attribution, and scenario-based impact analysis.
+Describe a stock portfolio in plain English. An AI agent researches a strategy, backtests it, and returns holdings and weights. See [AI Portfolio Builder](/console/builder).
+
+### 4. Analyzer - Portfolio Analytics
+
+Import your own portfolio or open one you built. See performance against a benchmark, concentration, factor scores, and contribution to return by company, sector and market. See [Portfolio Analyzer](/console/analyzer).
 
 ### 5. Curated - Thematic Portfolios
-Browse thematic portfolios, each with a stated rationale. Curated portfolios are provided by an affiliate of Parallax Intelligence, Inc.
 
-### 6. Watchlists - Personalized Market Monitoring
-Group stocks by region, theme, or strategy and monitor changes in prices, ratings, and sentiment. Keep tabs on research ideas and pipeline candidates.
+Browse thematic portfolios, and see the description, holdings and analytics of each one. Curated portfolios are provided by an affiliate of Parallax Intelligence, Inc.
+
+### 6. Watchlists - Stocks You Follow
+
+Group the stocks you follow, with prices, price changes, target prices and notes. See [Watchlists & Monitoring](/console/watchlists).
 
 ### 7. News - Market Intelligence
-Automated detection of market-moving events with portfolio-aware impact assessment, including look-through into ETF holdings. Fewer headlines, each one relevant to what you hold.
+
+Automated detection of market-moving events with portfolio-aware impact assessment, including look-through into ETF holdings. See [News Intelligence](/console/news).
+
+### 8. Assessment - Scenario Analysis
+
+Describe a market scenario in plain English and get a written report on how it could affect a portfolio or a stock.
 
 ## The Parallax Difference
 
@@ -84,20 +95,20 @@ Automated detection of market-moving events with portfolio-aware impact assessme
 Unlike traditional platforms that bolt AI onto existing systems, Parallax is built AI-first.
 
 ### Unified Workflow
-Parallax integrates signals, attribution, and scenario analysis into a single cohesive workflow. No need to jump between multiple tools or reconcile conflicting data sources.
+Factor scores, portfolio analytics and scenario analysis sit in one place and use the same data.
 
 ### Forward-Looking Insights
-While most platforms focus on historical analysis, Parallax emphasizes predictive analytics and forward-looking risk assessment through its proprietary scoring system.
+Performance and risk figures describe the past. Parallax adds factor scores that rank stocks today, and assessments that explore what a scenario could mean for your holdings.
 
 ### Institutional Methodology
-The platform employs an institutional Six-Factor Framework: Value, Quality, Momentum, Defensive, Size, and Tactical factors, refined through years of academic research and practical application.
+The platform uses a Six-Factor Framework: Value, Quality, Momentum, Defensive, Size, and Tactical. Stocks are scored on every factor except Size, which is [treated separately](/methodology/scoring#size-factor-treatment).
 
 ## Technology Foundation
 
 Parallax leverages advanced technology infrastructure designed for institutional investors:
 
 - **Data Processing**: Integration with multiple data providers for comprehensive market coverage
-- **Machine Learning Models**: Continuous learning algorithms that adapt to evolving market conditions
+- **Machine Learning Models**: Factor weights in the overall score adjust as market conditions change, within [set limits](/methodology/scoring)
 - **Alternative Data Integration**: Satellite imagery, patent filings, supply chain analysis, and ESG metrics
 - **Cloud-Based Architecture**: Scalable, secure computing infrastructure with institutional-grade security
 
@@ -123,13 +134,13 @@ The Parallax methodology builds on decades of peer-reviewed finance research, in
 ## Who Uses Parallax
 
 **Individual Investors**:
-Get institutional-grade portfolio analysis delivered instantly and updated continuously.
+Get institutional-grade portfolio analysis. Saved portfolios are updated nightly.
 
 **Financial Advisors**:
 Provide clients with sophisticated analytics and AI-powered insights to demonstrate value and improve outcomes.
 
 **Institutional Investors**:
-Access institutional-grade quantitative analytics, with enterprise-grade compliance and scalability.
+Use institutional-grade quantitative analytics in the Console, or bring them into your own systems through the [API](/api-reference/introduction) and [MCP server](/mcp/overview).
 
 ## Ready to Start?
 
@@ -138,10 +149,10 @@ Access institutional-grade quantitative analytics, with enterprise-grade complia
     Visit [parallax.chicago.global](https://parallax.chicago.global)
   </Step>
   <Step title="Upload Your Portfolio">
-    Import your existing holdings via CSV or manual entry
+    Import your existing holdings from a CSV or Excel file
   </Step>
   <Step title="Get Instant Insights">
-    Receive AI-powered analysis of risk, factors and concentration
+    See performance, risk, factor scores and concentration
   </Step>
 </Steps>
 

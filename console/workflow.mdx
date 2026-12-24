@@ -1,185 +1,76 @@
 ---
 title: 'Investment Workflow'
-description: 'How Parallax combines AI-powered analytics, systematic factor investing, and RegTech safeguards into a unified workflow'
+description: 'How the parts of the Parallax Console fit together, from first import to ongoing monitoring'
 ---
 
-**See exactly how Parallax works through your complete investment workflow.** From portfolio upload to optimization, every step is designed around getting you actionable insights quickly.
-
-## Your Investment Workflow
-
-### Step 1: Portfolio Analysis (Analyzer Module)
-
-**Your Starting Point**: Upload your existing portfolio or connect your brokerage account
-
-**What You Get**: Instant AI-powered analysis showing:
-- Overall portfolio score and risk assessment
-- Factor exposure breakdown (Value, Quality, Momentum, Defensive, Size)
-- Concentration risks and [diversification](/glossary/diversification) opportunities
-- Performance attribution and scenario comparison
-
-**Time Investment**: 2-3 minutes to upload, instant analysis
-
-### Step 2: Market Intelligence (Markets Module)
-
-**Your Research Hub**: Global market context and sector analysis
-
-**What You Get**:
-- Market intelligence integrated into stock analysis pages
-- Top gaining/losing stocks with [factor score](/methodology/scoring) context
-- Currency impacts and international market trends
-- Economic calendar and market-moving events
-
-**Integration**: Market insights inform your portfolio decisions
-
-### Step 3: Opportunity Discovery (Screener Module)
-
-**Your Idea Generator**: Find investment opportunities systematically
-
-**What You Get**:
-- Pre-built strategies: "High Value Stocks", "Momentum Picks", "Defensive Plays"
-- Custom screening with factor score filters
-- Global stock universe with Parallax scoring
-- Export capabilities to watchlists or portfolio builder
-
-**Integration**: Screener results flow directly into portfolio construction
-
-### Step 4: Portfolio Building (Builder Module)
-
-**Your Construction Tool**: Create optimized portfolios using AI or templates
-
-**What You Get**:
-- **AI Builder**: Describe your goals in natural language, get complete portfolio
-- **Curated Templates**: Thematic portfolios provided by an affiliate of Parallax Intelligence, Inc.
-- **Manual Construction**: Build custom portfolios with factor analysis as you build
-- **Optimization**: AI-powered weight adjustments for better risk-return profiles
-
-**Integration**: Built portfolios automatically analyzed for risk and performance
-
-### Step 5: Ongoing Monitoring (Watchlists & News)
-
-**Your Monitoring System**: Track portfolios and opportunities continuously
-
-**What You Get**:
-- **Portfolio Tracking**: Updates on holdings and performance
-- **Watchlist Management**: Monitor potential investments and research ideas
-- **Automated News Monitoring**: Portfolio-relevant event detection and impact assessment, including ETF look-through
-
-**Integration**: Monitoring feeds back into analysis and optimization cycles
-
-## How Modules Work Together
+Each part of the Console answers a different question. This page shows the order most people use them in.
 
 ```mermaid
 graph TB
-    A[Upload Portfolio] --> B[Analyzer]
-    B --> C[Get Baseline Analysis]
-    C --> D[Markets]
-    D --> E[Research Context]
-    E --> F[Screener]
-    F --> G[Find Opportunities]
-    G --> H[Builder]
-    H --> I[Construct Portfolio]
-    I --> J[Watchlists & News]
-    J --> K[Monitor Progress]
-    K --> B
+    A[Import a portfolio] --> B[Analyzer]
+    B --> C[Markets and Telemetry]
+    C --> D[Screener]
+    D --> E[Builder]
+    E --> F[Watchlists and News]
+    F --> B
 ```
 
-## AI-Powered Analytics Engine
+## Step 1: Analyze what you own
 
-<CardGroup cols={2}>
-  <Card title="Machine Learning Models" icon="brain">
-    **Pattern Recognition**: Advanced algorithms identify subtle patterns in price movements, fundamental data, and market structure.
+Import a portfolio from a CSV or Excel file and open it in the [Portfolio Analyzer](/console/analyzer).
 
-    **Adaptive Learning**: Models continuously evolve as new data becomes available.
-  </Card>
+- Performance and risk against a benchmark
+- Factor scores for Value, Quality, Momentum, Defensive and Tactical
+- Concentration and [diversification](/glossary/diversification)
+- Contribution to return by company, sector and market
 
-  <Card title="Natural Language Processing" icon="message">
-    **Corporate Disclosures**: Automated monitoring of company filings and corporate announcements.
+## Step 2: Check the market context
 
-    **News Flow Analysis**: Scheduled and on-demand scans of financial news for market-moving events.
-  </Card>
-</CardGroup>
+- **Markets**: global indices and a map of [macro reports](/macro/overview) by country
+- **Telemetry**: daily market rankings, movers, baskets and factor performance
 
-## Access and Security
+## Step 3: Find stocks
 
-### Access Controls
+Use the [Stock Screener](/console/screener) to filter by factor score, market, sector, size and hundreds of financial metrics. Save a screen to use it again, or download the results to Excel. Open any stock for its research page, and add it to a watchlist from there.
 
-1. **KYC Verification Gate**: Each organization carries a KYC-verification flag, checked before recommendation labels and sell-side analyst ratings are returned. Generated reports (HTML, PDF, JSON) never include a recommendation label for anyone, independent of KYC status
-2. **Role-Based Access**: Permissions depend on each user's role
-3. **Audit Logging**: System activity is logged
+## Step 4: Build a portfolio
 
-### Data Protection & Security
+- **[Portfolio Builder](/console/builder)**: describe a stock portfolio in plain English and get a backtested set of holdings and weights
+- **Curated portfolios**: browse thematic portfolios provided by an affiliate of Parallax Intelligence, Inc.
+- **Your own**: add, remove and reweight holdings in the portfolio editor
+
+Save a portfolio to see it in the Analyzer.
+
+## Step 5: Test a scenario
+
+Open **Assessment**, choose a portfolio or a stock, and describe a market scenario in plain English. Parallax writes a report on how it could affect your holdings, and you can ask follow-up questions.
+
+## Step 6: Monitor
+
+- **[Watchlists](/console/watchlists)**: prices, target prices and notes for the stocks you follow
+- **[News](/console/news)**: turn on **Monitor news** for a portfolio to see relevant events on Home, refreshed overnight
+- **Home**: a daily briefing on your holdings and watchlist
+
+Saved portfolio analytics are updated nightly with data through the previous day. The Console does not send alerts by email, SMS or push notification.
+
+## Access and security
+
+### Access controls
+
+1. **KYC verification**: Each organization carries a KYC-verification flag, checked before recommendation labels and sell-side analyst ratings are returned. Generated reports (HTML, PDF, JSON) never include a recommendation label for anyone, independent of KYC status.
+2. **Role-based access**: Permissions depend on each user's role.
+3. **Audit logging**: System activity is logged.
+
+### Data protection
 
 - **Encryption in transit** using TLS 1.2 or later
 - **Encryption at rest** using AES-256
 
-## Technology Architecture
+## Use Parallax outside the Console
 
-### Scalable Infrastructure
-
-Our cloud-native architecture processes millions of data points daily while maintaining institutional-grade security and performance:
-
-| Layer | Capabilities |
-|-------|-------------|
-| **Data Processing** | Multi-source integration, parallel processing, quality controls |
-| **Analytics Engine** | Factor calculation, portfolio optimization, risk assessment |
-| **Client Delivery** | Web dashboard, mobile access, API integration |
-
-### Monitoring Capabilities
-
-- **Market data** from multiple providers
-- **Overnight portfolio news** on your home page, for portfolios with Monitor news turned on
-- **[Portfolio rebalancing](/glossary/portfolio-rebalancing)** analysis based on market conditions
-- **Performance attribution** analysis by factor, sector and security
-
-## Client Experience
-
-### Customized Interfaces
-
-**High Net Worth Clients**: Advanced analytics dashboards with detailed factor attribution, scenario analysis, and custom reporting capabilities.
-
-**Affluent Investors**: Streamlined interfaces focusing on key performance metrics, clear explanations, and educational resources.
-
-**Emerging Wealth**: Mobile-first design with simplified navigation, automated features, and gamified learning experiences.
-
-### Educational Integration
-
-- **Factor Explanations**: Clear, accessible explanations of investment concepts and methodologies
-- **Performance Attribution**: Transparent breakdown of returns by factor, sector, and security
-- **Market Commentary**: Regular market insights and analysis
-- **Interactive Tools**: Calculators, scenario analyzers, and portfolio simulators
-
-## Why This Workflow Works
-
-<CardGroup cols={2}>
-  <Card title="Traditional Approach" icon="xmark">
-    Research → Analyze → Build → Hope
-
-    - Start from scratch each time
-    - Disconnect between research and implementation
-    - No feedback loop for improvement
-    - Hope-based optimization
-  </Card>
-
-  <Card title="Parallax Approach" icon="check">
-    Analyze What You Have → Optimize → Build Better → Monitor
-
-    - Start with your existing portfolio
-    - Data-driven optimization process
-    - Continuous improvement cycle
-    - Systematic monitoring and adjustment
-  </Card>
-</CardGroup>
-
-## Ready to Experience Parallax?
-
-**Start with Your Portfolio**: Upload your current holdings and see what institutional-grade analysis reveals about your investments.
-
-- **Browser-Based**: No downloads needed
-- **Immediate Insights**: Get portfolio analysis in under 5 minutes
+- **[API](/api-reference/introduction)**: bring scores, reports and portfolio analytics into your own systems
+- **[MCP server](/mcp/overview)**: use Parallax from an AI assistant
 
 ---
 
-**Next Steps**:
-- Jump in with our [Quick Start Guide](/console/quickstart) for immediate portfolio analysis
-- Understand the methodology: [Parallax Methodology](/methodology/overview)
-- Explore the analyzer: [Portfolio Analyzer](/console/analyzer)
+Next: follow the **[Quick Start Guide](/console/quickstart)** to import your first portfolio.
