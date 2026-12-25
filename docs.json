@@ -460,6 +460,11 @@
       "href": "https://parallax.chicago.global"
     }
   },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/Parallax_byCG"
+    }
+  },
   "contextual": {
     "options": [
       "copy",

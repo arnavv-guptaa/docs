@@ -1,107 +1,89 @@
 ---
 title: "Quickstart"
-description: "Get started with Parallax portfolio analysis and quantitative tools in under five minutes"
+description: "Import a portfolio and read your first analysis in the Parallax Console"
 ---
 
-This guide walks you through analyzing your first portfolio with Parallax. No installation required - everything runs in your browser.
+This guide walks you through analyzing your first portfolio with Parallax. Everything runs in your browser.
 
-## Get Started in 3 Steps
+## Get started in 3 steps
 
 <Steps>
-  <Step title="Access the Platform">
+  <Step title="Open the Console">
     Go to [parallax.chicago.global](https://parallax.chicago.global) and create your account.
 
-    <Tip>You can explore the platform with sample portfolios before uploading your own.</Tip>
+    <Tip>No portfolio to hand? Open a curated portfolio from **Portfolios**, then **Curated**, to see what an analysis looks like.</Tip>
   </Step>
 
-  <Step title="Upload Your Portfolio">
-    Import your existing holdings:
-
-    - **CSV Upload**: Export from your broker and upload directly
-    - **Manual Entry**: Add tickers and quantities one by one
-    - **Sample Portfolio**: Start with a pre-built example to explore features
+  <Step title="Import your portfolio">
+    Go to **Portfolios**, then **Import**, and choose a CSV or Excel file with a date, symbol and weight for each holding. You do not need share counts or purchase prices. See the [file format](/console/analyzer#file-format).
   </Step>
 
-  <Step title="Get Instant Insights">
-    Once uploaded, Parallax immediately analyzes your portfolio:
+  <Step title="Read the analysis">
+    Parallax starts computing when you save, and the page updates when the results are ready. You will see:
 
-    - **Factor Exposures**: See your Value, Quality, Momentum, Defensive, Size, and Tactical scores
-    - **Risk Analysis**: Understand concentration, correlation, and downside risks
-    - **Recommendations**: Get AI-powered suggestions to improve risk-adjusted returns
+    - **Performance** against a benchmark
+    - **Risk**, including volatility, drawdowns and concentration
+    - **Factor scores** for the portfolio and each holding
+    - **AI-generated insights** on what stands out
   </Step>
 </Steps>
 
-## Key Features to Explore
+## Features to explore
 
 <AccordionGroup>
-  <Accordion icon="chart-pie" title="Analyzer - Portfolio Analysis">
-    Upload any portfolio to get comprehensive analysis including:
-    - Factor exposure breakdown
-    - Performance attribution
-    - Risk metrics (Sharpe, drawdown, volatility)
-    - Sector and geographic concentration
-    - AI-generated improvement suggestions
+  <Accordion icon="chart-pie" title="Analyzer - Portfolio analysis">
+    See performance, risk metrics, sector and market concentration, factor scores, and contribution to return by company, sector and market. [Read the guide](/console/analyzer).
   </Accordion>
 
-  <Accordion icon="hammer" title="Builder - AI Portfolio Construction">
-    Describe your investment thesis in plain English and let AI construct a portfolio:
+  <Accordion icon="hammer" title="Builder - AI portfolio construction">
+    Describe a stock portfolio in plain English:
 
     *"Build me a defensive portfolio focused on dividend-paying healthcare stocks"*
 
-    The Builder generates allocation-ready portfolios with appropriate factor exposures and risk controls.
+    An AI agent researches a strategy, backtests it, and returns holdings and weights. [Read the guide](/console/builder).
   </Accordion>
 
-  <Accordion icon="filter" title="Screener - Find Opportunities">
-    Filter thousands of global equities by:
-    - Factor scores (Value, Quality, Momentum, etc.)
-    - Sector and geography
-    - Market cap and liquidity
-    - Custom criteria
+  <Accordion icon="filter" title="Screener - Find stocks">
+    Filter thousands of stocks by factor score, market, sector, market cap, dollar volume and hundreds of financial metrics. [Read the guide](/console/screener).
   </Accordion>
 
-  <Accordion icon="list" title="Watchlists - Track Ideas">
-    Organize stocks into watchlists and monitor:
-    - Price changes and momentum
-    - Factor score updates
-    - News and sentiment shifts
+  <Accordion icon="list" title="Watchlists - Track ideas">
+    Follow prices and price changes, and record your own target prices and notes. [Read the guide](/console/watchlists).
   </Accordion>
 </AccordionGroup>
 
-## Understanding Your Analysis
+## Understand your scores
 
-When you analyze a portfolio, you'll see scores across six factors:
+Holdings are scored from 0 to 10 on five factors:
 
-| Factor | What It Measures | High Score Means |
-|--------|------------------|------------------|
-| **Value** | Price vs. fundamentals | Undervalued relative to peers |
+| Factor | What it measures | A high score means |
+|--------|------------------|--------------------|
+| **Value** | Price compared with fundamentals | Undervalued relative to peers |
 | **Quality** | Business strength | Strong margins, low debt, stable earnings |
 | **Momentum** | Price trends | Positive recent performance |
 | **Defensive** | Risk characteristics | Lower volatility, downside protection |
-| **Size** | Market cap impact | Benefits from size-based premiums |
 | **Tactical** | Short-term signals | Favorable near-term positioning |
 
-<Note>
-Scores range from 0-10. A balanced portfolio typically has moderate scores across multiple factors rather than extreme scores in one.
-</Note>
+The portfolio's overall score runs from 0 to 100. A sixth factor, Size, is [treated separately](/methodology/scoring#size-factor-treatment) and is not shown as a score.
 
-## Next Steps
+## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Console Deep Dive" icon="desktop" href="/console/overview">
-    Explore all platform features in detail.
+  <Card title="Console guide" icon="desktop" href="/console/overview">
+    See what each part of the platform does.
   </Card>
-  <Card title="Understand the Methodology" icon="microscope" href="/methodology/overview">
+  <Card title="Methodology" icon="microscope" href="/methodology/overview">
     Learn the academic research behind our approach.
   </Card>
-  <Card title="API Integration" icon="code" href="/api-reference/introduction">
+  <Card title="API" icon="code" href="/api-reference/introduction">
     Build Parallax analytics into your applications.
   </Card>
-  <Card title="Investment Glossary" icon="book" href="/glossary/overview">
-    Learn key investment terms and concepts.
+  <Card title="Glossary" icon="book" href="/glossary/overview">
+    Look up investment terms.
   </Card>
 </CardGroup>
 
-## Need Help?
+## Need help?
 
 <Info>
 Questions about Parallax? Contact us at [parallax@chicago.global](mailto:parallax@chicago.global) or visit [chicago.global](https://chicago.global).
