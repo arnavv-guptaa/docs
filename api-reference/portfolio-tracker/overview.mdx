@@ -17,9 +17,16 @@ refresh the whole series after an update, not only the new days.
 </Note>
 
 <Note>
-**Symbols can change.** A company gets a new symbol when it is renamed, is delisted, or
-moves to another exchange. The next update moves the holding to the new symbol in the
-portfolio's definition and in its history, so all endpoints return that one.
+**Symbols can change, your holdings don't.** Each holding is saved with the company behind
+its symbol. A company gets a new symbol when it is renamed, is delisted, or moves to another
+exchange. The next update moves the holding to the new symbol in the portfolio's definition
+and in its history, so all endpoints return that one.
+
+Later, the old symbol can go to another company. An
+[update](/api-reference/portfolio-tracker/update) that sends it for a portfolio with the
+first company is answered with a 400 that names the symbol to use instead.
+[Validate Update](/api-reference/portfolio-tracker/update-validate) reports it as
+`REUSED_SYMBOL`.
 </Note>
 
 ## Lifecycle
