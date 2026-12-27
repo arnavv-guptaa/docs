@@ -1,12 +1,12 @@
 ---
 title: 'KYC verification required'
-description: 'Recommendation labels are available only to KYC-verified organizations'
+description: 'Recommendation labels, broker ratings and house views are available only to KYC-verified organizations'
 ---
 
-Parallax recommendation labels (`STRONG BUY`, `BUY`, `HOLD`, `SELL`, `STRONG SELL`) and
-sell-side analyst recommendations are available only when your organization has completed
-KYC verification. Access is decided per organization, from the organization that owns the
-API key making the request.
+Parallax recommendation labels (`STRONG BUY`, `BUY`, `HOLD`, `SELL`, `STRONG SELL`),
+sell-side analyst recommendations, broker ratings in news and the house views in macro
+reports are available only when your organization has completed KYC verification. Access is
+decided per organization, from the organization that owns the API key making the request.
 
 ## Endpoints that answer 403
 
@@ -28,6 +28,11 @@ refused request is **not charged**.
 Match on `code`, not on the human-readable `detail`. Retrying will not change the outcome
 until your organization is verified.
 
+[Macro Report](/api-reference/macro/report) answers the same way when the request is for a
+link to the JSON or PDF file, because the file states the house view. Reports on Finland,
+Norway, Saudi Arabia, South Africa and Sweden carry no house view and are available to every
+organization.
+
 ## Endpoints that omit the label
 
 Every other endpoint keeps working for unverified organizations. The response stays `200`
@@ -45,6 +50,21 @@ organization does not have access to it, not that the security is unrated.
 
 [ETF Profile](/api-reference/etf/profile), [ETF Scores](/api-reference/etf/scores) and
 [ETF Search](/api-reference/etf/search) never return a recommendation label, for any organization.
+
+## Endpoints that leave out text
+
+These endpoints keep working for unverified organizations too, without the parts that state a
+rating, a house view or advice:
+
+| Endpoint | Left out |
+|----------|----------|
+| [Macro Report](/api-reference/macro/report) with `include_content=true` | The tactical section and every other sentence that states the house view. `file_url` is `null` |
+| [Latest News](/api-reference/news/latest) | Articles whose title gives a broker's rating, and such sentences in other snippets |
+| [Assessment](/api-reference/assessment/create) | Recommendations and broker ratings, whatever the prompt asks for |
+| [CIO Report](/api-reference/reports/cio-report) | Quotes of the house view |
+
+Price targets, scores and the fact that a broker changed its rating stay available. A shorter
+answer does not mean that no rating or view exists.
 
 Responses that depend on your organization's verification carry
 `Cache-Control: private, no-store` and `Vary: Authorization`. Do not cache or share them
