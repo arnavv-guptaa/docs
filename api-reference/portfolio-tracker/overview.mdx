@@ -7,12 +7,19 @@ The **Portfolio Tracker** turns a one-shot portfolio analysis into a *persistent
 object that Parallax keeps current for you. Unlike
 [`/v1/portfolio/analyze`](/api-reference/portfolio/analyze) — which recomputes a
 portfolio's entire history on every call — a tracked portfolio is stored once and then
-advanced day-by-day. Each update calculates **only the new days and the last five stored days**. This reduces repeated computation for daily dashboards and ongoing monitoring.
+advanced day-by-day. Each update calculates **only the new days and the days that have changed**. This reduces repeated computation for daily dashboards and ongoing monitoring.
 
 <Note>
-The last five stored days are calculated again because some prices arrive late. Their
-values can still change, so refresh them too if you keep a copy. Earlier days stay as
-they are, and each update continues from their per-RIC values and benchmark level.
+**Stored days can change.** Some dividends are confirmed weeks after the day, and some
+prices are corrected later. Each update calculates the portfolio again from the first day
+with a return that has changed since, and always the last five days. If you keep a copy,
+refresh the whole series after an update, not only the new days.
+</Note>
+
+<Note>
+**Symbols can change.** A company gets a new symbol when it is renamed, is delisted, or
+moves to another exchange. The next update moves the holding to the new symbol in the
+portfolio's definition and in its history, so all endpoints return that one.
 </Note>
 
 ## Lifecycle
@@ -39,7 +46,7 @@ they are, and each update continues from their per-RIC values and benchmark leve
   </Step>
   <Step title="Keep it current">
     [Increment](/api-reference/portfolio-tracker/increment) brings a portfolio forward to
-    yesterday and picks up prices that arrived late. Active portfolios are advanced
+    yesterday and picks up returns that have changed. Active portfolios are advanced
     automatically by a daily worker, so this is usually hands-off.
   </Step>
   <Step title="Amend or remove">
@@ -61,7 +68,7 @@ they are, and each update continues from their per-RIC values and benchmark leve
 | [Get Analytics](/api-reference/portfolio-tracker/analytics) | `GET /v1/portfolio/{portfolio_key}/analytics` | Derived analytics series (`ready`/`not_computed`) |
 | [Get Holdings](/api-reference/portfolio-tracker/holdings) | `GET /v1/portfolio/{portfolio_key}/holdings` | Holdings over time |
 | [Latest Holdings](/api-reference/portfolio-tracker/holdings-latest) | `GET /v1/portfolio/{portfolio_key}/holdings/latest` | Most recent holdings |
-| [Increment](/api-reference/portfolio-tracker/increment) | `POST /v1/portfolio/{portfolio_key}/increment` | Add new days and pick up late prices |
+| [Increment](/api-reference/portfolio-tracker/increment) | `POST /v1/portfolio/{portfolio_key}/increment` | Add new days and pick up changed returns |
 | [Update](/api-reference/portfolio-tracker/update) | `POST /v1/portfolio/{portfolio_key}/update` | Replace/amend the definition and recompute |
 | [Validate Update](/api-reference/portfolio-tracker/update-validate) | `POST /v1/portfolio/{portfolio_key}/validate` | Validate an update before applying |
 | [Delete](/api-reference/portfolio-tracker/delete) | `DELETE /v1/portfolio/{portfolio_key}` | Delete the portfolio and its data |

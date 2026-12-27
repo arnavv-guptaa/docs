@@ -3249,7 +3249,7 @@
           "Portfolio Tracker"
         ],
         "summary": "Increment Portfolio",
-        "description": "Extend a tracked portfolio's analytics to yesterday. The last five stored\ndays are calculated again, to include prices that arrived late. No request\nbody \u2014 holdings and params are unchanged. Compute runs as a background job.\n\n**Credits:** Free (0 credits).",
+        "description": "Extend a tracked portfolio's analytics to yesterday. Stored days are\ncalculated again from the first return that has changed since, such as a\ndividend that was confirmed late, and always the last five. A holding whose\ncompany has a new symbol moves to it. No request body. Compute runs as a\nbackground job.\n\n**Credits:** Free (0 credits).",
         "operationId": "increment_portfolio_v1_portfolio__portfolio_key__increment_post",
         "security": [
           {
@@ -3478,7 +3478,7 @@
           "Portfolio Tracker"
         ],
         "summary": "Get Portfolio Holdings",
-        "description": "Get every holding in the portfolio definition across all rebalance dates, with the submitted date, symbol, and weight. For the most recent computed holdings and drifted weights, use /holdings/latest.\n\n**Credits:** Free (0 credits).",
+        "description": "Get every holding in the portfolio definition across all rebalance dates, with the submitted date, symbol, and weight. A company whose symbol has changed since is returned with the new one. For the most recent computed holdings and drifted weights, use /holdings/latest.\n\n**Credits:** Free (0 credits).",
         "operationId": "get_portfolio_holdings_v1_portfolio__portfolio_key__holdings_get",
         "security": [
           {
