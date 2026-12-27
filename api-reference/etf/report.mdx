@@ -12,4 +12,7 @@ no recommendation labels, house verdict or buy/hold/sell mix, for any organizati
 Reports are shared across organizations. A report generated today in Singapore
 time can be reused when `force` is `false`. Set `force` to `true` to regenerate.
 
+A fund that has stopped trading, or whose type is not supported for a report, is
+refused with `422` and the reason. No job is created and no credits are used.
+
 When the job completes, its result contains `html_url`, `pdf_url` and `json_url`.
