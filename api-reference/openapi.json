@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Parallax API",
-    "description": "Parallax by Chicago Global \u2014 AI-powered investment research and portfolio analytics. Multi-factor scoring, portfolio analysis and tracking, financial statements, analyst estimates, ETF analytics, valuation (DCF & multiples), macro and market telemetry, and AI-generated research reports. Credits can be fractional. Per-symbol reads cost 0.05 credits per submitted symbol; see each operation for its price. A 503 indicates an availability failure, not data age.",
+    "description": "AI-powered investment research and portfolio analytics. Parallax is provided by Parallax Intelligence, Inc. Multi-factor scoring, portfolio analysis and tracking, financial statements, analyst estimates, ETF analytics, valuation (DCF & multiples), macro and market telemetry, and AI-generated research reports. Credits can be fractional. Per-symbol reads cost 0.05 credits per submitted symbol; see each operation for its price. A 503 indicates an availability failure, not data age.",
     "version": "2.0.0"
   },
   "servers": [
@@ -4802,7 +4802,7 @@
           "ETF"
         ],
         "summary": "Etf Profile",
-        "description": "Get ETF profile with metadata and optional scores. The `recommendation` key is returned only to KYC-verified organizations; see https://docs.chicago.global/problems/kyc-required. Metadata and scores remain available.\n\n**Credits:** 0.1 credits per call. Deducted after a successful HTTP response. HTTP errors do not deduct credits.",
+        "description": "Get ETF profile with metadata and optional scores. ETFs carry no `recommendation` label for any organization.\n\n**Credits:** 0.1 credits per call. Deducted after a successful HTTP response. HTTP errors do not deduct credits.",
         "operationId": "etf_profile_v1_etf_profile_get",
         "security": [
           {
@@ -5010,7 +5010,7 @@
           "ETF"
         ],
         "summary": "Etf Scores",
-        "description": "Get ETF scores (value, quality, momentum, defensive, tactical, total). The recommendation label is returned only to KYC-verified organizations; see https://docs.chicago.global/problems/kyc-required.\n\n**Credits:** 0.1 credits per call. Deducted after a successful HTTP response. HTTP errors do not deduct credits.",
+        "description": "Get ETF scores (value, quality, momentum, defensive, tactical, total). ETFs carry no `recommendation` label for any organization.\n\n**Credits:** 0.1 credits per call. Deducted after a successful HTTP response. HTTP errors do not deduct credits.",
         "operationId": "etf_scores_v1_etf_scores_get",
         "security": [
           {
@@ -5190,7 +5190,7 @@
           "ETF"
         ],
         "summary": "Etf Search",
-        "description": "Search ETFs by symbol or name with typo-tolerant fuzzy matching. Each result's `recommendation` key is returned only to KYC-verified organizations; see https://docs.chicago.global/problems/kyc-required.\n\n**Credits:** Free (0 credits).",
+        "description": "Search ETFs by symbol or name with typo-tolerant fuzzy matching. Results carry no `recommendation` label for any organization.\n\n**Credits:** Free (0 credits).",
         "operationId": "etf_search_v1_etf_search_get",
         "security": [
           {

@@ -28,7 +28,7 @@ graph LR
     B --> C[Relevance and freshness validation]
     C --> D[Per-stock scenario analysis]
     D --> E[Portfolio reconciliation incl. ETF look-through]
-    E --> F[Reports, dashboards, and alerts]
+    E --> F[Reports and dashboards]
 ```
 
 | Step | What happens |
@@ -38,7 +38,7 @@ graph LR
 | **Validate** | A relevance and freshness check filters out stale, duplicated, or immaterial items before anything is scored |
 | **Assess** | For each event that passes, automated analysis produces bull, base, and bear scenarios with probability-weighted price impact for the affected security |
 | **Reconcile** | The assessed impact is mapped against actual portfolio holdings, including look-through into ETF constituents, so indirect exposure is captured alongside direct positions |
-| **Deliver** | Results reach the people holding the affected positions through reports, dashboards, and alerts, with narrative context explaining the scenario math |
+| **Deliver** | Results reach the people holding the affected positions through reports and dashboards, with narrative context explaining the scenario math |
 
 ### Scenario Analysis
 
@@ -79,7 +79,7 @@ The assessment provides a structured input to investment judgment, with the reas
 
 <CardGroup cols={2}>
   <Card title="News Intelligence in the Console" icon="newspaper" href="/console/news">
-    See how event detection, scenario analysis, and portfolio-aware alerts appear in the Parallax Console
+    See how event detection, scenario analysis, and portfolio news appear in the Parallax Console
   </Card>
   <Card title="Asset Pricing Engine" icon="calculator" href="/methodology/overview">
     The multi-factor scoring framework that News Intelligence complements with event-driven analysis

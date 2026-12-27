@@ -18,6 +18,7 @@ Recommendation labels (`STRONG BUY` to `STRONG SELL`) and sell-side analyst reco
 are returned only when the connected account's organization is
 [KYC-verified](/problems/kyc-required). Other accounts get the same factor scores without the
 label, and a tool that returns only recommendation data answers with a `kyc_required` error.
+ETF profiles and ETF search results carry no label for any organization.
 Stock, ETF, portfolio and CIO report files contain no recommendation labels for any organization.
 
 <Note>
@@ -39,7 +40,7 @@ Symbols use **RIC** format (e.g. `AAPL.O`, `JPM.N`, `2330.TW`). Use `search_stoc
 | `get_stock_outlook` | Analyst outlook. `aspect`: `analyst_targets`, `recommendations`, `risk_return`, `dividends`. The `recommendations` aspect requires a [KYC-verified organization](/problems/kyc-required). | 0.05 per call (`analyst_targets`, `recommendations`); 0.1 per call (`risk_return`); 0.05 per symbol (`dividends`) | Instant |
 | `get_technical_analysis` | Trend, momentum (RSI, MACD), support/resistance, volume, volatility. | 5 | Async (~15–30s) |
 | `get_financial_analysis` | Deep financial analysis using Palepu's framework (profitability, liquidity, solvency, valuation). | 5 | Async (~2–5m) |
-| `get_stock_report` | Full Chicago Global research report with PDF/HTML links. | 10 | Async (~1–2m) |
+| `get_stock_report` | Full Parallax research report with PDF/HTML links. | 10 | Async (~1–2m) |
 | `export_price_series` | Price data for charting tools (dates/prices, CSV, or JSON). | 0.05 per symbol | Instant |
 | `export_peer_comparison` | Peer-comparison data for charting tools. | 0.1 | Instant |
 
@@ -59,7 +60,7 @@ Symbols use **RIC** format (e.g. `AAPL.O`, `JPM.N`, `2330.TW`). Use `search_stoc
 | `etf_search` | **Deprecated.** Alias for `search_etfs` with the same inputs, but returns a bare array instead of `{success, query, count, results}`. Will be removed in a future release — use `search_etfs`. | 0 | Instant |
 | `etf_profile` | ETF profile and factor scores (accepts a plain ticker like `SPY`). | 0.1 | Instant |
 | `etf_holdings` | Top holdings with portfolio weights and per-holding factor scores. | 0.1 | Instant |
-| `etf_daily_price` | Daily OHLCV price data for one or more ETFs. | 0.05 per symbol | Instant |
+| `etf_daily_price` | Daily OHLCV price data for one ETF per call. | 0.05 per symbol | Instant |
 | `get_etf_report` | Full ETF research report. Symbol resolution is free. | 10 | Async (~1–2m) |
 
 ## Macro & market telemetry
@@ -104,7 +105,7 @@ are free. An explicit component request does not trigger the nine-request recove
 |------|--------------|------|--------|
 | `check_api_health` | Check that the Parallax API is reachable and healthy. | 0 | Instant |
 | `check_job_status` | Check a background job (`pending` / `processing` / `completed` / `failed`) and retrieve results. | 0 | Instant |
-| `submit_feedback` | Send feedback or report an issue to Chicago Global (auto-classified by priority). | 0 | Instant |
+| `submit_feedback` | Send feedback or report an issue to Parallax Intelligence, Inc. (auto-classified by priority). | 0 | Instant |
 
 <Tip>
 MCP tools normally return the completed result after polling internally. If a tool
