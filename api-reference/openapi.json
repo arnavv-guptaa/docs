@@ -23,7 +23,7 @@
           "Stock Reports"
         ],
         "summary": "Stock Report",
-        "description": "Generate comprehensive stock report (ASYNC - returns job_id immediately).\n\nThis endpoint creates a background job for report generation. Use GET /v1/jobs/{job_id} to check status.\n\n**Response Format:**\n```json\n{\n    \"job_id\": \"uuid-string\",\n    \"status\": \"pending\",\n    \"symbol\": \"AAPL.O\",\n    \"check_url\": \"/v1/jobs/{job_id}\",\n    \"estimated_duration_seconds\": 300\n}\n```\n\n**Workflow:**\n1. POST /stock-report \u2192 Get job_id (returns in <1 second)\n2. Poll GET /v1/jobs/{job_id} every 5-10 seconds\n3. When status=\"completed\", result contains pdf_url, html_url, json_url\n\n**Example:**\n```bash\n# Start generation\ncurl -X POST \"https://api.chicago.global/v1/stock-report\" \\\n     -H \"Authorization: Bearer key\" \\\n     -d '{\"symbol\":\"AAPL.O\",\"force\":false}'\n\n# Check status\ncurl \"https://api.chicago.global/v1/jobs/{job_id}\" -H \"Authorization: Bearer key\"\n```\n\n**Credits:** 10 credits per job. Charged when the job completes successfully. Polling is free.",
+        "description": "Generate comprehensive stock report (ASYNC - returns job_id immediately).\n\nThis endpoint creates a background job for report generation. Use GET /v1/jobs/{job_id} to check status.\n\n**Response Format:**\n```json\n{\n    \"job_id\": \"uuid-string\",\n    \"status\": \"pending\",\n    \"symbol\": \"AAPL.O\",\n    \"check_url\": \"/v1/jobs/{job_id}\",\n    \"estimated_duration_seconds\": 300\n}\n```\n\n**Workflow:**\n1. POST /stock-report \u2192 Get job_id (returns in <1 second)\n2. Poll GET /v1/jobs/{job_id} every 5-10 seconds\n3. When status=\"completed\", result contains pdf_url, html_url, json_url\n\nA stock that has stopped trading is refused with 422. No job is created and no credits are used.\n\n**Example:**\n```bash\n# Start generation\ncurl -X POST \"https://api.chicago.global/v1/stock-report\" \\\n     -H \"Authorization: Bearer key\" \\\n     -d '{\"symbol\":\"AAPL.O\",\"force\":false}'\n\n# Check status\ncurl \"https://api.chicago.global/v1/jobs/{job_id}\" -H \"Authorization: Bearer key\"\n```\n\n**Credits:** 10 credits per job. Charged when the job completes successfully. Polling is free.",
         "operationId": "stock_report_v1_stock_report_post",
         "requestBody": {
           "content": {
@@ -58,11 +58,11 @@
             "description": "Not found"
           },
           "422": {
-            "description": "Validation Error",
+            "description": "Listing has stopped trading; no job created",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -5650,7 +5650,7 @@
           "ETF Reports"
         ],
         "summary": "Etf Report",
-        "description": "Generate an ETF research report (ASYNC - returns job_id immediately). Poll GET /v1/jobs/{job_id}; when status=\"completed\" the result carries pdf_url, html_url and json_url. Reports contain no recommendation labels, for any organization.\n\n**Workflow:**\n1. POST /etf-report \u2192 job_id (returns in <1s)\n2. Poll GET /v1/jobs/{job_id}\n3. status=\"completed\" \u2192 result has pdf_url / html_url / json_url\n\n**Credits:** 10 credits per job. Charged when the job completes successfully. Polling is free.",
+        "description": "Generate an ETF research report (ASYNC - returns job_id immediately). Poll GET /v1/jobs/{job_id}; when status=\"completed\" the result carries pdf_url, html_url and json_url. Reports contain no recommendation labels, for any organization.\n\n**Workflow:**\n1. POST /etf-report \u2192 job_id (returns in <1s)\n2. Poll GET /v1/jobs/{job_id}\n3. status=\"completed\" \u2192 result has pdf_url / html_url / json_url\n\nA fund that has stopped trading is refused with 422. No job is created and no credits are used.\n\n**Credits:** 10 credits per job. Charged when the job completes successfully. Polling is free.",
         "operationId": "etf_report_v1_etf_report_post",
         "requestBody": {
           "content": {
@@ -5695,7 +5695,7 @@
             }
           },
           "422": {
-            "description": "Fund not supported for reports; no job created",
+            "description": "Fund has stopped trading, or its type is not supported for a report; no job created",
             "content": {
               "application/json": {
                 "schema": {
