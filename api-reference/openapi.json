@@ -526,7 +526,7 @@
           "News & Analysis"
         ],
         "summary": "Get News",
-        "description": "Get latest news articles and links for a given symbol\n\n**Credits:** 0.1 credits per call. Deducted after a successful HTTP response. HTTP errors do not deduct credits.",
+        "description": "Get latest news articles and links for a given symbol. Broker ratings in titles and snippets are returned only to KYC-verified organizations; see https://docs.chicago.global/problems/kyc-required.\n\n**Credits:** 0.1 credits per call. Deducted after a successful HTTP response. HTTP errors do not deduct credits.",
         "operationId": "get_news_v1_news_get",
         "security": [
           {
@@ -3797,7 +3797,7 @@
           "Assessment"
         ],
         "summary": "Create Assessment",
-        "description": "Generate an impact assessment report. Supply prompt with the scenario and portfolio or stock context. Choose fast, default, or deep research with model. Returns a job_id and check_url immediately; poll GET /v1/jobs/{job_id} for the result.\n\n**Credits:** 5 credits for `fast` or `default`; 10 credits for `deep`. Charged when the job completes successfully. Polling is free.",
+        "description": "Generate an impact assessment report. Supply prompt with the scenario and portfolio or stock context. Choose fast, default, or deep research with model. Returns a job_id and check_url immediately; poll GET /v1/jobs/{job_id} for the result. Recommendations and broker ratings are included only for KYC-verified organizations; see https://docs.chicago.global/problems/kyc-required.\n\n**Credits:** 5 credits for `fast` or `default`; 10 credits for `deep`. Charged when the job completes successfully. Polling is free.",
         "operationId": "create_assessment_v1_assessment_post",
         "requestBody": {
           "content": {
@@ -3876,7 +3876,7 @@
           "Macro Reports"
         ],
         "summary": "Get Macro Report",
-        "description": "Fetch macro economic report for a market.\n\n- **format=json**: Returns JSON report URL (optionally with content)\n- **format=pdf**: Returns PDF report URL\n- **include_content=true**: Embeds full JSON report content in response\n\n**Credits:** 5 credits per call. Deducted after a successful HTTP response. HTTP errors do not deduct credits.",
+        "description": "Fetch macro economic report for a market.\n\n- **format=json**: Returns JSON report URL (optionally with content)\n- **format=pdf**: Returns PDF report URL\n- **include_content=true**: Embeds full JSON report content in response\n\nThe files state the house view, so links to them are returned only to KYC-verified organizations; see https://docs.chicago.global/problems/kyc-required. Other organizations get the content without the house view and a null `file_url`. Reports on markets without a house view are the same for everyone.\n\n**Credits:** 5 credits per call. Deducted after a successful HTTP response. HTTP errors do not deduct credits.",
         "operationId": "get_macro_report_v1_macro_report_get",
         "security": [
           {
@@ -3953,6 +3953,16 @@
                   "type": "number"
                 },
                 "example": 99.95
+              }
+            }
+          },
+          "403": {
+            "description": "The organization is not KYC-verified",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
               }
             }
           },

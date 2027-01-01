@@ -7,6 +7,14 @@ openapi: 'GET /v1/macro-report'
 This is a synchronous endpoint - results are returned immediately without job polling.
 </Note>
 
+<Note>
+Report files state our house view, so links to them are returned only to
+[KYC-verified organizations](/problems/kyc-required). Other organizations get HTTP `403` with
+`code: "kyc_required"`, without a charge. With `include_content=true` they get the content
+without the house view, and `file_url` is `null`. Reports on Finland, Norway, Saudi Arabia,
+South Africa and Sweden carry no house view and are the same for everyone.
+</Note>
+
 ## Response Formats
 
 ### JSON Format (default)
