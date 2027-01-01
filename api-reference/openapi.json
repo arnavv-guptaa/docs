@@ -3249,7 +3249,7 @@
           "Portfolio Tracker"
         ],
         "summary": "Increment Portfolio",
-        "description": "Extend a tracked portfolio's analytics to yesterday. No request body \u2014\nholdings and params are unchanged. Compute runs as a background job.\n\n**Credits:** Free (0 credits).",
+        "description": "Bring a tracked portfolio's analytics up to yesterday. If a past return has\nchanged since, for example through a late dividend, the portfolio is calculated\nagain from that day. The last five days are always calculated again.\n\nNo request body: holdings and parameters stay the same. Runs as a background job.\n\n**Credits:** Free (0 credits).",
         "operationId": "increment_portfolio_v1_portfolio__portfolio_key__increment_post",
         "security": [
           {
