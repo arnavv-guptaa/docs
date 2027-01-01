@@ -49,6 +49,11 @@ e.g. `AAPL.O` (Apple, Nasdaq), `JPM.N` (JPMorgan, NYSE), `RELI.NS` (Reliance, NS
 [Stock Search](/api-reference/stock/search) or
 [Validate Symbol](/api-reference/validation/validate-symbol) to resolve a RIC.
 
+A plain ticker is read as the US stock or fund that has it. It is read as one from another
+exchange only if no US one ever had it. In a portfolio, the first date you hold it counts:
+`K` in April 2025 is Kellanova, which was delisted in December 2025. A ticker that can stand
+for two companies isn't read, so send its RIC.
+
 ## Async job processing
 
 Long-running endpoints (portfolio analysis, portfolio reports, stock reports, ETF reports,
