@@ -788,14 +788,13 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Stock symbol(s). Single or comma-separated",
+              "description": "Stock symbol",
               "examples": [
-                "AAPL",
-                "AAPL,MSFT,GOOG"
+                "AAPL"
               ],
               "title": "Symbol"
             },
-            "description": "Stock symbol(s). Single or comma-separated"
+            "description": "Stock symbol"
           }
         ],
         "responses": {
@@ -1337,14 +1336,13 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Stock symbol(s). Single or comma-separated",
+              "description": "Stock symbol",
               "examples": [
-                "AAPL",
-                "AAPL,MSFT,GOOG"
+                "AAPL"
               ],
               "title": "Symbol"
             },
-            "description": "Stock symbol(s). Single or comma-separated"
+            "description": "Stock symbol"
           }
         ],
         "responses": {
@@ -1600,14 +1598,13 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Stock symbol(s). Single or comma-separated",
+              "description": "Stock symbol",
               "examples": [
-                "AAPL",
-                "AAPL,MSFT,GOOG"
+                "AAPL"
               ],
               "title": "Symbol"
             },
-            "description": "Stock symbol(s). Single or comma-separated"
+            "description": "Stock symbol"
           }
         ],
         "responses": {
@@ -1669,14 +1666,13 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Stock symbol(s). Single or comma-separated",
+              "description": "Stock symbol",
               "examples": [
-                "AAPL",
-                "AAPL,MSFT,GOOG"
+                "AAPL"
               ],
               "title": "Symbol"
             },
-            "description": "Stock symbol(s). Single or comma-separated"
+            "description": "Stock symbol"
           }
         ],
         "responses": {
@@ -1738,14 +1734,13 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Stock symbol(s). Single or comma-separated",
+              "description": "Stock symbol",
               "examples": [
-                "AAPL",
-                "AAPL,MSFT,GOOG"
+                "AAPL"
               ],
               "title": "Symbol"
             },
-            "description": "Stock symbol(s). Single or comma-separated"
+            "description": "Stock symbol"
           }
         ],
         "responses": {
@@ -2115,14 +2110,13 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Stock symbol(s). Single or comma-separated",
+              "description": "Stock symbol",
               "examples": [
-                "AAPL",
-                "AAPL,MSFT,GOOG"
+                "AAPL"
               ],
               "title": "Symbol"
             },
-            "description": "Stock symbol(s). Single or comma-separated"
+            "description": "Stock symbol"
           }
         ],
         "responses": {
@@ -6601,14 +6595,18 @@
           },
           "max_tokens": {
             "type": "integer",
+            "maximum": 128000,
+            "minimum": 16,
             "title": "Max Tokens",
             "description": "Max response tokens",
             "default": 8000
           },
           "temperature": {
             "type": "number",
+            "maximum": 2,
+            "minimum": 0,
             "title": "Temperature",
-            "description": "Model temperature (0.0-1.0)",
+            "description": "Model temperature",
             "default": 0.4
           }
         },

@@ -12,7 +12,7 @@ Poll this endpoint to check the status of any async job (portfolio analysis, sto
 | `pending` | Job queued, not yet started |
 | `processing` | Job running, check `progress` for details |
 | `completed` | Job finished, results in `result` field |
-| `failed` | Job failed, error message in `error` field |
+| `failed` | Job failed, error message in `error` field. When the request was the cause, it says what was wrong |
 
 ## Progress Information
 
