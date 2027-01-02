@@ -33,7 +33,7 @@ Use the [Portfolio Tracker](/api-reference/portfolio-tracker/overview) endpoints
 | `benchmark` | string | No | `ACWI.OQ` | Benchmark for comparison (RIC, e.g. `ACWI.OQ`, `SPY`) |
 | `initial_value` | number | No | `10000` | Starting portfolio value |
 | `include_transaction_costs` | boolean | No | `false` | Apply market-specific transaction costs |
-| `transaction_cost_config` | object | No | Default rates | Custom transaction cost rates by market |
+| `transaction_cost_config` | object | No | Default rates | Your own rates in percent by market, like `{"United States": {"buy": 0.1, "sell": 0.1}}`. Use full market names |
 | `fields` | array | No | All public sections | Select specific response fields |
 
 <Note>
@@ -53,7 +53,8 @@ Each item in the `portfolio` array:
 | `weight` | number | Yes | Portfolio weight as decimal (0.25 = 25%) |
 
 <Warning>
-Weights should sum to 1.0 for each date. They will be normalized if not.
+Weights should sum to 1.0 for each date. They will be normalized if not. A weight can't be
+below 0. A stock listed twice on a date counts with both weights.
 </Warning>
 
 ## Field Selection
